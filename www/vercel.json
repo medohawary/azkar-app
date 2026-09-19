@@ -25,19 +25,18 @@
           "value": "no-store"
         }
       ]
-    },
+    }
+  ],
+  "redirects": [
     {
       "source": "/azkar.apk",
-      "headers": [
-        {
-          "key": "Content-Disposition",
-          "value": "attachment; filename=azkar.apk"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        }
-      ]
+      "destination": "https://github.com/medohawary/azkar-app/releases/download/v2.1/azkar.apk",
+      "permanent": false
+    },
+    {
+      "source": "/download",
+      "destination": "/download.html",
+      "permanent": false
     }
   ]
 }

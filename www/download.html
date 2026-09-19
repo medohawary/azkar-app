@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5f4f">
+<title>تحميل تطبيق أذكار المسلم</title>
+<meta name="description" content="تطبيق أذكار المسلم — المصحف كاملًا بتفسيرين، وحصن المسلم، وأحاديث صحيحة بشرحها، ومواقيت الصلاة والتنبيهات. يعمل بدون إنترنت، وحجمه 3 ميجا، ومجاني بالكامل.">
+<meta property="og:title" content="تطبيق أذكار المسلم">
+<meta property="og:description" content="المصحف كاملًا بتفسيرين، وحصن المسلم، وأحاديث صحيحة، ومواقيت الصلاة — يعمل بدون إنترنت.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #f6f3ec; --card: #fffdf8; --ink: #1d2a26; --muted: #6b7a74; --line: #e6e0d2; --brand: #0f5f4f; --brand-2: #17826b; --gold: #c9a24d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1513; --card: #16201d; --ink: #e8efe9; --muted: #8fa29a; --line: #24312d; --brand: #3fb996; --brand-2: #57caa7; --gold: #e0bd6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { text-align: center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-radius: 24px; padding: 34px 20px 30px; color: #fff; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { header { color: #06201a; } }
+  header::after { content: "☪"; position: absolute; inset-inline-start: 12px; top: -10px; font-size: 130px; opacity: .1; }
+  header img { width: 88px; height: 88px; border-radius: 22px; }
+  h1 { margin: 12px 0 4px; font-size: 30px; }
+  header p { margin: 0; opacity: .9; }
+  .btn { display: inline-block; margin-top: 20px; background: #fff; color: var(--brand); text-decoration: none; font-weight: 800; font-size: 19px; padding: 14px 30px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  @media (prefers-color-scheme: dark) { .btn { background: #06201a; color: #fff; } }
+  .meta { margin-top: 10px; font-size: 13px; opacity: .85; }
+  h2 { font-size: 19px; margin: 30px 4px 12px; color: var(--muted); font-weight: 700; }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.f li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  ul.f li span { font-size: 22px; line-height: 1.4; }
+  ul.f li b { display: block; }
+  ul.f li small { color: var(--muted); }
+  .steps { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 26px; }
+  .note { background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 14px 16px; font-size: 15px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 30px; }
+  footer a { color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="">
+    <h1>أذكار المسلم</h1>
+    <p>المصحف · الأذكار · الأحاديث · مواقيت الصلاة</p>
+    <a class="btn" id="dl" href="https://github.com/medohawary/azkar-app/releases/download/v2.1/azkar.apk">⬇ تحميل التطبيق للأندرويد</a>
+    <div class="meta">الإصدار ٢٫١ · ٣ ميجابايت · مجاني بالكامل</div>
+  </header>
+
+  <h2>ليه التطبيق ده</h2>
+  <ul class="f">
+    <li><span>📖</span><div><b>المصحف الشريف كاملًا</b><small>١١٤ سورة بالرسم العثماني، ومع كل آية تفسيرها — «المختصر في التفسير» أو «التفسير الميسر».</small></div></li>
+    <li><span>🤲</span><div><b>حصن المسلم كاملًا</b><small>١٣٣ بابًا، وأذكار الصباح والمساء كل واحدة في صفحة، مع عدّاد لكل ذكر.</small></div></li>
+    <li><span>📜</span><div><b>أحاديث صحيحة بشرحها</b><small>١٠٣ أحاديث من صحيحَي البخاري ومسلم، مع الشرح والفوائد والمصدر.</small></div></li>
+    <li><span>🕌</span><div><b>مواقيت الصلاة والتنبيهات</b><small>تُحسب على جهازك بدون إنترنت، مع تنبيه قبل الأذان وتنبيهات لأذكار الصباح والمساء والنوم.</small></div></li>
+    <li><span>📿</span><div><b>سبحة وختمة ومحفوظات</b><small>سبحة إلكترونية بسجل أسبوعي، ومتابعة ختمة، وحفظ الآيات والأذكار المفضلة.</small></div></li>
+    <li><span>✈️</span><div><b>يعمل بدون إنترنت</b><small>كل المحتوى جوّا التطبيق. ٣ ميجا فقط، بدون إعلانات وبدون جمع أي بيانات.</small></div></li>
+  </ul>
+
+  <h2>طريقة التثبيت</h2>
+  <div class="steps">
+    <ol>
+      <li>اضغط زر التحميل فوق.</li>
+      <li>لما يخلص التنزيل، افتح الملف.</li>
+      <li>لو طلب منك السماح بالتثبيت من «مصادر غير معروفة»، وافق — ده طبيعي لأن التطبيق مش من متجر جوجل.</li>
+    </ol>
+  </div>
+
+  <h2>آيفون أو كمبيوتر؟</h2>
+  <div class="note">
+    افتح <a href="/">التطبيق من المتصفح</a> مباشرة، ومن Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق بدون إنترنت.<br>
+    أو نزّل <a href="/azkar-offline.html" download>نسخة الملف الواحد</a> التي تعمل على أي جهاز.
+  </div>
+
+  <footer>
+    تطبيق غير ربحي وصدقة جارية · تطوير <a href="https://hawary.pro" target="_blank" rel="noopener">محمود هواري</a><br>
+    الكود مفتوح على <a href="https://github.com/medohawary/azkar-app" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</div>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  // records the download in Vercel Web Analytics (once it is switched on in the dashboard)
+  document.getElementById("dl").addEventListener("click", () => {
+    try { window.va && window.va("event", { name: "apk_download" }); } catch {}
+  });
+</script>
+</body>
+</html>
