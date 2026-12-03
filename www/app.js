@@ -470,6 +470,23 @@
   const lastPage = () => { const v = store.get("lastPage", null); return v && v.p >= 1 && v.p <= 604 && quran && quran.ayahs[v.g] != null ? v : null; };
   const pageLink = (v) => { const r = ayahRef(v.g); return `#/q/${r.s}/${r.a}`; };
   let pageObs = null;
+  // One ayah the reader marked by hand ("Mark here"). While it exists it wins over the automatic last page.
+  const readMark = () => { const v = store.get("readMark", null); return v && quran && quran.ayahs[v.g] != null ? v : null; };
+  const markBtnLabel = (on) => (on ? `✕ ${T.removeMark}` : `📍 ${T.markHere}`);
+  let pillRefresh = null, flashNext = -1;
+  function flashAyah(el) {
+    if (!el) return;
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 3000);
+  }
+  // Where "continue" goes: the mark, else the last page read, else the last ayah opened.
+  function resumeTarget() {
+    const m = readMark(); if (m) return { g: m.g, p: pageOf(m.g), mark: true };
+    const lp = lastPage(); if (lp) return { g: lp.g, p: lp.p, mark: false };
+    const lr = store.get("lastRead", null);
+    if (lr && quran.surahs[lr.s - 1]) { const g = quran.surahs[lr.s - 1].s + lr.a - 1; if (quran.ayahs[g] != null) return { g, p: pageOf(g), mark: false }; }
+    return null;
+  }
 
   let bookmarks = store.get("bookmarks", []); // global ayah indexes
   const isMarked = (g) => bookmarks.includes(g);
@@ -487,11 +504,10 @@
     if (!(await loadQuran())) { view.innerHTML = `<p class="empty">${T.mushafFailed}</p>`; return; }
     mode = ["surah", "juz", "hizb", "marks"].includes(mode) ? mode : "surah";
     const last = store.get("lastRead", null);
-    const lp = lastPage();
-    const lpRef = lp && ayahRef(lp.g);
+    const rt = resumeTarget();
+    const rtRef = rt && ayahRef(rt.g);
     view.innerHTML = `
-      ${lp ? `<a class="hero cont lastpage-card" id="lastPageCard" href="${pageLink(lp)}"><small>🔖 ${T.continueReading}</small><h2>${T.continueFromPage(arNum(lp.p))}</h2><small>${esc(lpRef.t)} — ${T.ayahWord} ${arNum(lpRef.a)}</small></a>`
-        : last && quran.surahs[last.s - 1] ? `<a class="hero cont" href="#/q/${last.s}/${last.a}"><small>${T.continueReading}</small><h2>${esc(quran.surahs[last.s - 1].t)} — ${T.ayahWord} ${arNum(last.a)}</h2></a>` : ""}
+      ${rt ? `<a class="hero cont lastpage-card" id="lastPageCard" data-g="${rt.g}" href="#/q/${rtRef.s}/${rtRef.a}"><small>${rt.mark ? "📍 " + T.myMark : "🔖 " + T.continueReading}</small><h2>${T.continueLastAyah}</h2><small>${T.surahAyah(esc(rtRef.t), arNum(rtRef.a))} · ${T.pageOf(arNum(rt.p))}</small></a>` : ""}
       ${khatmaCard()}
       <div class="chips segchips">
         ${[["surah", T.bySurah], ["juz", T.byJuz], ["hizb", T.byHizb], ["marks", T.bookmarks]].map(([k, t]) =>
@@ -504,6 +520,8 @@
       const v = plain(box.value.trim());
       $("#qlist").innerHTML = quran.surahs.filter((s) => !v || plain(s.t).includes(v) || String(s.n) === v || arNum(s.n) === v).map(surahRow).join("");
     };
+    const card = $("#lastPageCard");
+    if (card) card.addEventListener("click", () => { flashNext = +card.dataset.g; });
     view.onclick = (e) => {
       const b = e.target.closest("[data-unmark]");
       if (!b) return;
@@ -577,6 +595,7 @@
     setHeader(s.t, true);
     const showAll = store.get("showTafsir", false); // tafsir under every ayah, or only on tap
     const tm = tafsirMeta();
+    const rmG = readMark() ? readMark().g : -1;
     view.innerHTML = `
       <div class="surah-head"><h2>${esc(s.t)}</h2><small>${s.p === "مكية" ? T.makki : T.madani}${T.dir === "rtl" ? "،" : ","} ${arNum(s.c)} ${s.c === 1 ? T.ayah1 : s.c === 2 ? T.ayah2 : T.ayahs} · ${T.juz} ${arNum(juzOf(s.s))}</small>
         ${n !== 9 ? `<p class="basmala">${esc(quran.ayahs[0])}</p>` : ""}</div>
@@ -588,13 +607,14 @@
       <div class="mushaf ${showAll ? "show-all" : ""}" id="mushaf">
         ${Array.from({ length: s.c }, (_, i) => {
           const g = s.s + i;
-          return `<section class="ayah" data-a="${i + 1}" data-g="${g}" id="a${i + 1}">
+          return `<section class="ayah${g === rmG ? " marked" : ""}" data-a="${i + 1}" data-g="${g}" id="a${i + 1}">
             <p class="aya">${esc(quran.ayahs[g])} <span class="mark">${arNum(i + 1)}</span></p>
             <div class="taf"><b>${esc(tafsirName())}</b>${esc(tafsirOf(g))}
               <div class="ayah-acts">
                 <button class="act ${isMarked(g) ? "on" : ""}" data-mark="${g}" aria-label="حفظ">${isMarked(g) ? "★" : "☆"}</button>
                 <button class="act" data-copyayah="${g}" aria-label="نسخ">⧉</button>
                 <button class="act" data-img="${g}" aria-label="مشاركة كصورة">🖼</button>
+                <button class="act markhere ${g === rmG ? "on" : ""}" data-readmark="${g}">${markBtnLabel(g === rmG)}</button>
               </div></div></section>`;
         }).join("")}
       </div>
@@ -620,6 +640,8 @@
       if (copyBtn) { e.stopPropagation(); const g = +copyBtn.dataset.copyayah; const r = ayahRef(g); return copy(`${quran.ayahs[g]}\n[${r.t}: ${r.a}]`); }
       const imgBtn = e.target.closest("[data-img]");
       if (imgBtn) { e.stopPropagation(); const g = +imgBtn.dataset.img; const r = ayahRef(g); return shareImage(quran.ayahs[g], `${r.t} — الآية ${arNum(r.a)}`); }
+      const rmBtn = e.target.closest("[data-readmark]");
+      if (rmBtn) { e.stopPropagation(); return setReadMark(+rmBtn.dataset.readmark); }
       const sec = e.target.closest(".ayah");
       if (!sec) return;
       sec.classList.toggle("open");
@@ -627,29 +649,51 @@
     };
     if (goto) view.querySelector("#a" + (+goto))?.scrollIntoView({ block: "center" });
     store.set("lastRead", { s: n, a: +goto || 1 });
+    if (goto && flashNext === s.s + (+goto) - 1) flashAyah(view.querySelector("#a" + (+goto)));
+    flashNext = -1;
     trackPages(n, goto);
+  }
+
+  // A single mark: setting a new one replaces the old one; tapping it again removes it.
+  function setReadMark(g) {
+    const cur = readMark();
+    const removing = !!cur && cur.g === g;
+    store.set("readMark", removing ? null : { g });
+    view.querySelectorAll("#mushaf .ayah.marked").forEach((x) => x.classList.remove("marked"));
+    view.querySelectorAll("[data-readmark]").forEach((b) => { b.classList.remove("on"); b.textContent = markBtnLabel(false); });
+    if (!removing) {
+      const sec = view.querySelector(`.ayah[data-g="${g}"]`);
+      sec?.classList.add("marked");
+      const b = sec?.querySelector("[data-readmark]");
+      if (b) { b.classList.add("on"); b.textContent = markBtnLabel(true); }
+    }
+    buzz(); toast(removing ? T.markRemoved : T.markSet);
+    if (pillRefresh) pillRefresh();
   }
 
   // Saves the page being read as the reader scrolls, and offers a one-tap way back to the page
   // that was saved before this screen opened.
   function trackPages(n, goto) {
     if (pageObs) pageObs.disconnect();
-    const resume = lastPage();
+    let resume = resumeTarget();
     const startG = quran.surahs[n - 1].s + Math.max(0, (+goto || 1) - 1);
     const pill = $("#lastPill");
     let current = pageOf(startG);
     const showPill = () => {
       const on = !!resume && resume.p !== current;
       pill.hidden = !on;
-      if (on) pill.innerHTML = `<span aria-hidden="true">🔖</span> ${T.backToLastPage(arNum(resume.p))}`;
+      if (!on) return;
+      if (resume.mark) { const r = ayahRef(resume.g); pill.innerHTML = `<span aria-hidden="true">📍</span> ${T.backToMark(esc(r.t), arNum(r.a))}`; }
+      else pill.innerHTML = `<span aria-hidden="true">🔖</span> ${T.backToLastPage(arNum(resume.p))}`;
     };
     showPill();
+    pillRefresh = () => { resume = resumeTarget(); showPill(); };
     pill.onclick = () => {
       buzz(); pill.hidden = true;
-      clearTimeout(saveT); store.set("lastPage", resume); current = resume.p;
+      clearTimeout(saveT); store.set("lastPage", { p: resume.p, g: resume.g }); current = resume.p;
       const r = ayahRef(resume.g);
-      if (r.s === n) view.querySelector("#a" + r.a)?.scrollIntoView({ block: "center" });
-      else location.hash = pageLink(resume);
+      if (r.s === n) { const el = view.querySelector("#a" + r.a); el?.scrollIntoView({ block: "center" }); flashAyah(el); }
+      else { flashNext = resume.g; location.hash = `#/q/${r.s}/${r.a}`; }
     };
     // The ayah being read is the first one whose text is still on screen under the header.
     const mushafEl = $("#mushaf");
@@ -664,7 +708,7 @@
       const g = +el.dataset.g, p = pageOf(g);
       clearTimeout(saveT);
       saveT = setTimeout(() => store.set("lastPage", { p, g }), 400);
-      if (p !== current) { current = p; if (resume && !pill.hidden) showPill(); }
+      if (p !== current) { current = p; if (resume && (resume.mark || !pill.hidden)) showPill(); }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
     addEventListener("scroll", onScroll, { passive: true });
@@ -982,20 +1026,30 @@
   addEventListener("hashchange", route);
   route();
 
-  // ---------- update check (installed app / offline file only; the website is always current) ----------
-  const isInstalled = !!window.Capacitor?.isNativePlatform?.() || location.protocol === "file:";
+  // ---------- update check (installed app / offline file only; the website updates itself) ----------
+  // Asks GitHub for the latest release; no token, no user id. Any failure shows nothing.
+  const isNative = !!window.Capacitor?.isNativePlatform?.();
+  const isInstalled = isNative || location.protocol === "file:";
+  const LATEST_API = "https://api.github.com/repos/medohawary/azkar-app/releases/latest";
+  const LATEST_APK = "https://github.com/medohawary/azkar-app/releases/latest/download/azkar.apk";
+  const verParts = (s) => String(s || "").replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+  const isNewer = (a, b) => { const x = verParts(a), y = verParts(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
   async function checkUpdate() {
     if (!isInstalled || !navigator.onLine) return;
     try {
       const ctrl = new AbortController();
       setTimeout(() => ctrl.abort(), 8000);
-      const v = await (await fetch(UPDATE_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal })).json();
-      if (!(v.code > APP_VERSION.code) || sessionStorage.getItem("skipUpdate") === String(v.code)) return;
+      const r = await fetch(LATEST_API, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", headers: { Accept: "application/vnd.github+json" }, signal: ctrl.signal });
+      if (!r.ok) return;
+      const rel = await r.json();
+      const latest = String(rel.tag_name || "").replace(/^v/i, "");
+      if (!/^\d+(\.\d+)*$/.test(latest) || !isNewer(latest, APP_VERSION.name)) return;
+      if (sessionStorage.getItem("skipUpdate") === latest || document.querySelector(".update")) return;
       const bar = document.createElement("div");
       bar.className = "update";
-      bar.innerHTML = `<div><b>${esc(T.updateTitle(arNum(v.name)))}</b>${v.notes ? `<small>${esc(v.notes)}</small>` : ""}</div>
-        <a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">${T.download}</a><button class="x" aria-label="${T.later}">✕</button>`;
-      bar.querySelector(".x").onclick = () => { try { sessionStorage.setItem("skipUpdate", String(v.code)); } catch {} bar.remove(); };
+      bar.innerHTML = `<div><b>${esc(T.updateTitle(arNum(latest)))}</b></div>
+        <a class="btn" href="${LATEST_APK}" target="_blank" rel="noopener noreferrer">${T.updateBtn}</a><button class="x" aria-label="${T.later}">✕</button>`;
+      bar.querySelector(".x").onclick = () => { try { sessionStorage.setItem("skipUpdate", latest); } catch {} bar.remove(); };
       document.body.appendChild(bar);
     } catch {}
   }
@@ -1026,5 +1080,27 @@
     document.addEventListener("resume", scheduleAll);
   }
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  // ---------- website / iPhone: pick up a new release on its own ----------
+  // Every release renames the cache in sw.js. The browser is asked to look for a new sw.js on every
+  // open and whenever the app comes back to the foreground; once the new one takes over, the page
+  // reloads a single time so the new files are used, with no reinstall.
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && !isNative) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloaded) return; // first install: nothing old to replace
+      // Guard against a reload loop: at most one automatic reload every 30 seconds.
+      let last = 0;
+      try { last = +sessionStorage.getItem("swReloadAt") || 0; } catch {}
+      if (Date.now() - last < 30000) return;
+      try { sessionStorage.setItem("swReloadAt", String(Date.now())); } catch {}
+      reloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+      check();
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+    }).catch(() => {});
+  }
 })();

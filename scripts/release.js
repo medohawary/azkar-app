@@ -11,5 +11,10 @@ fs.writeFileSync(f("www/app.js"), app.replace(/APP_VERSION = \{ code: \d+, name:
 let gradle = fs.readFileSync(f("android/app/build.gradle"), "utf8");
 fs.writeFileSync(f("android/app/build.gradle"), gradle.replace(/versionCode \d+/, `versionCode ${code}`).replace(/versionName "[^"]*"/, `versionName "${name}"`));
 
+// A new cache name makes installed web/iPhone copies fetch the new files and reload once.
+const sw = fs.readFileSync(f("www/sw.js"), "utf8");
+const cacheN = +sw.match(/const V = "azkar-v(\d+)"/)[1] + 1;
+fs.writeFileSync(f("www/sw.js"), sw.replace(/const V = "azkar-v\d+"/, `const V = "azkar-v${cacheN}"`));
+
 fs.writeFileSync(f("www/version.json"), JSON.stringify({ code, name, notes, url: "https://azkar-hisn-almuslim.vercel.app/azkar.apk" }, null, 2) + "\n");
-console.log(`version ${name} (code ${code})`);
+console.log(`version ${name} (code ${code}), cache azkar-v${cacheN}`);

@@ -6,6 +6,7 @@
   "scripts": {
     "data": "node scripts/build-data.js && node scripts/build-single.js",
     "start": "node scripts/serve.js 5391",
+    "ship": "bash scripts/ship.sh",
     "android:build": "npm run prepare_app && npx cap sync android && cd android && ./gradlew assembleRelease",
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android",

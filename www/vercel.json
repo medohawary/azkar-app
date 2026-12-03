@@ -30,7 +30,7 @@
   "redirects": [
     {
       "source": "/azkar.apk",
-      "destination": "https://github.com/medohawary/azkar-app/releases/download/v2.3/azkar.apk",
+      "destination": "https://github.com/medohawary/azkar-app/releases/latest/download/azkar.apk",
       "permanent": false
     },
     {
