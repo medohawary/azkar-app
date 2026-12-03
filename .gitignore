@@ -5,3 +5,4 @@ android-signing/
 www/.vercel
 app-dist/
 www/azkar.apk
+scripts/downloads.sh
