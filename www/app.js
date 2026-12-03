@@ -1,5 +1,5 @@
 (() => {
-  const APP_VERSION = { code: 9, name: "2.2" };
+  const APP_VERSION = { code: 10, name: "2.3" };
   const HOST = "https://azkar-hisn-almuslim.vercel.app";
   const UPDATE_URL = HOST + "/version.json";
   const CONTENT_URL = HOST + "/content.json";
@@ -465,6 +465,12 @@
   const ayahRef = (g) => { const s = quran.surahs.filter((x) => x.s <= g).pop(); return { s: s.n, t: s.t, a: g - s.s + 1 }; };
   const pageOf = (g) => { let p = 1; for (let i = 0; i < quran.pages.length; i++) if (quran.pages[i] <= g) p = i + 1; return p; };
 
+  // Last page read in the mushaf: { p: page number, g: global index of the ayah being read }.
+  // It follows the reader as they scroll from page to page.
+  const lastPage = () => { const v = store.get("lastPage", null); return v && v.p >= 1 && v.p <= 604 && quran && quran.ayahs[v.g] != null ? v : null; };
+  const pageLink = (v) => { const r = ayahRef(v.g); return `#/q/${r.s}/${r.a}`; };
+  let pageObs = null;
+
   let bookmarks = store.get("bookmarks", []); // global ayah indexes
   const isMarked = (g) => bookmarks.includes(g);
   function toggleBookmark(g, btn) {
@@ -481,8 +487,11 @@
     if (!(await loadQuran())) { view.innerHTML = `<p class="empty">${T.mushafFailed}</p>`; return; }
     mode = ["surah", "juz", "hizb", "marks"].includes(mode) ? mode : "surah";
     const last = store.get("lastRead", null);
+    const lp = lastPage();
+    const lpRef = lp && ayahRef(lp.g);
     view.innerHTML = `
-      ${last && quran.surahs[last.s - 1] ? `<a class="hero cont" href="#/q/${last.s}/${last.a}"><small>${T.continueReading}</small><h2>${esc(quran.surahs[last.s - 1].t)} — ${T.ayahWord} ${arNum(last.a)}</h2></a>` : ""}
+      ${lp ? `<a class="hero cont lastpage-card" id="lastPageCard" href="${pageLink(lp)}"><small>🔖 ${T.continueReading}</small><h2>${T.continueFromPage(arNum(lp.p))}</h2><small>${esc(lpRef.t)} — ${T.ayahWord} ${arNum(lpRef.a)}</small></a>`
+        : last && quran.surahs[last.s - 1] ? `<a class="hero cont" href="#/q/${last.s}/${last.a}"><small>${T.continueReading}</small><h2>${esc(quran.surahs[last.s - 1].t)} — ${T.ayahWord} ${arNum(last.a)}</h2></a>` : ""}
       ${khatmaCard()}
       <div class="chips segchips">
         ${[["surah", T.bySurah], ["juz", T.byJuz], ["hizb", T.byHizb], ["marks", T.bookmarks]].map(([k, t]) =>
@@ -575,6 +584,7 @@
         <button class="btn ghost" id="tafBtn">${showAll ? T.tafsirEveryAyah : T.tafsirOnTap}</button>
         <button class="btn ghost" id="tafSwap">${esc(tafsirName())} ⇄</button>
       </div>
+      <button class="lastpage-pill" id="lastPill" hidden></button>
       <div class="mushaf ${showAll ? "show-all" : ""}" id="mushaf">
         ${Array.from({ length: s.c }, (_, i) => {
           const g = s.s + i;
@@ -617,6 +627,49 @@
     };
     if (goto) view.querySelector("#a" + (+goto))?.scrollIntoView({ block: "center" });
     store.set("lastRead", { s: n, a: +goto || 1 });
+    trackPages(n, goto);
+  }
+
+  // Saves the page being read as the reader scrolls, and offers a one-tap way back to the page
+  // that was saved before this screen opened.
+  function trackPages(n, goto) {
+    if (pageObs) pageObs.disconnect();
+    const resume = lastPage();
+    const startG = quran.surahs[n - 1].s + Math.max(0, (+goto || 1) - 1);
+    const pill = $("#lastPill");
+    let current = pageOf(startG);
+    const showPill = () => {
+      const on = !!resume && resume.p !== current;
+      pill.hidden = !on;
+      if (on) pill.innerHTML = `<span aria-hidden="true">🔖</span> ${T.backToLastPage(arNum(resume.p))}`;
+    };
+    showPill();
+    pill.onclick = () => {
+      buzz(); pill.hidden = true;
+      clearTimeout(saveT); store.set("lastPage", resume); current = resume.p;
+      const r = ayahRef(resume.g);
+      if (r.s === n) view.querySelector("#a" + r.a)?.scrollIntoView({ block: "center" });
+      else location.hash = pageLink(resume);
+    };
+    // The ayah being read is the first one whose text is still on screen under the header.
+    const mushafEl = $("#mushaf");
+    let saveT, ticking = false;
+    const check = () => {
+      ticking = false;
+      if (!mushafEl.isConnected) { removeEventListener("scroll", onScroll); pageObs = null; return; }
+      const top = (document.querySelector(".bar")?.getBoundingClientRect().bottom || 0) + (pill.hidden ? 0 : pill.offsetHeight) + 8;
+      const secs = mushafEl.querySelectorAll(".ayah");
+      let el = secs[secs.length - 1];
+      for (const x of secs) if (x.getBoundingClientRect().bottom > top) { el = x; break; }
+      const g = +el.dataset.g, p = pageOf(g);
+      clearTimeout(saveT);
+      saveT = setTimeout(() => store.set("lastPage", { p, g }), 400);
+      if (p !== current) { current = p; if (resume && !pill.hidden) showPill(); }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    pageObs = { disconnect: () => removeEventListener("scroll", onScroll) };
+    setTimeout(check, 300);
   }
   const juzOf = (g) => { let j = 1; quran.juz.forEach((x) => { if (x.s <= g) j = x.n; }); return j; };
 

@@ -20,6 +20,7 @@ window.I18N = {
     // mushaf
     mushafTitle: "المصحف الشريف", openingMushaf: "جارٍ فتح المصحف…", mushafFailed: "تعذّر فتح المصحف",
     continueReading: "متابعة القراءة", ayahWord: "الآية",
+    backToLastPage: (p) => `الرجوع لآخر صفحة (${p})`, continueFromPage: (p) => `أكمل من صفحة ${p}`,
     bySurah: "السور", byJuz: "الأجزاء", byHizb: "الأحزاب", bookmarks: "المحفوظات",
     searchSurah: "ابحث باسم السورة أو رقمها…",
     juz: "الجزء", hizb: "الحزب",
@@ -108,6 +109,7 @@ window.I18N = {
     favEmpty: "♡<br>Tap the heart under any dhikr to save it here",
     mushafTitle: "The Noble Quran", openingMushaf: "Opening the Quran…", mushafFailed: "Could not open the Quran",
     continueReading: "Continue reading", ayahWord: "Ayah",
+    backToLastPage: (p) => `Back to last page (${p})`, continueFromPage: (p) => `Continue from page ${p}`,
     bySurah: "Surahs", byJuz: "Juz", byHizb: "Hizb", bookmarks: "Saved",
     searchSurah: "Search by surah name or number…",
     juz: "Juz", hizb: "Hizb",
@@ -190,6 +192,7 @@ window.I18N = {
     favEmpty: "♡<br>Touchez le cœur sous un dhikr pour l'enregistrer ici",
     mushafTitle: "Le Noble Coran", openingMushaf: "Ouverture du Coran…", mushafFailed: "Impossible d'ouvrir le Coran",
     continueReading: "Reprendre la lecture", ayahWord: "Verset",
+    backToLastPage: (p) => `Retour à la dernière page (${p})`, continueFromPage: (p) => `Reprendre à la page ${p}`,
     bySurah: "Sourates", byJuz: "Juz", byHizb: "Hizb", bookmarks: "Enregistrés",
     searchSurah: "Rechercher une sourate par nom ou numéro…",
     juz: "Juz", hizb: "Hizb",
