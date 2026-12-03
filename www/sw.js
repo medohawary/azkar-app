@@ -1,6 +1,6 @@
 // The cache name changes with every release (scripts/release.js bumps it), which makes the browser install this
 // worker again and drop the old cache.
-const V = "azkar-v13";
+const V = "azkar-v14";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "icon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "quran.json", "tafsir.json", "tafsir2.json", "quran-font.woff2", "adhan.js", "i18n.js"];
 // Big files that only change with the Quran data: served from the cache, fetched once.
 const HEAVY = /\/(quran\.json|tafsir2?\.json|quran-font\.woff2)$/;

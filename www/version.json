@@ -1,6 +1,6 @@
 {
-  "code": 10,
-  "name": "2.3",
-  "notes": "إضافة علامة الرجوع لآخر صفحة في المصحف",
+  "code": 11,
+  "name": "2.4",
+  "notes": "تحديث تلقائي، «علّم هنا»، وزر «أكمل من آخر آية قرأتها»",
   "url": "https://azkar-hisn-almuslim.vercel.app/azkar.apk"
 }
