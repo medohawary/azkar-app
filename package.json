@@ -2,7 +2,7 @@
   "name": "azkar-app",
   "version": "1.0.0",
   "private": true,
-  "description": "أذكار المسلم — حصن المسلم كامل، خفيف ويعمل بدون إنترنت",
+  "description": "رفيق المسلم — حصن المسلم كامل، خفيف ويعمل بدون إنترنت",
   "scripts": {
     "data": "node scripts/build-data.js && node scripts/build-single.js",
     "start": "node scripts/serve.js 5391",
