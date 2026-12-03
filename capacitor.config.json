@@ -1,6 +1,6 @@
 {
   "appId": "com.hawary.azkar",
-  "appName": "أذكار المسلم",
+  "appName": "رفيق المسلم",
   "webDir": "app-dist",
   "android": {
     "backgroundColor": "#f6f3ec"
