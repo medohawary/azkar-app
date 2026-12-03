@@ -1,5 +1,5 @@
 (() => {
-  const APP_VERSION = { code: 8, name: "2.1" };
+  const APP_VERSION = { code: 9, name: "2.2" };
   const HOST = "https://azkar-hisn-almuslim.vercel.app";
   const UPDATE_URL = HOST + "/version.json";
   const CONTENT_URL = HOST + "/content.json";
