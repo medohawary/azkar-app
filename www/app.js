@@ -96,7 +96,7 @@
       <section class="hero"><small>${(T.greet && T.greet[gi] && T.greet[gi][0]) || s[0]}</small><h2>${(T.greet && T.greet[gi] && T.greet[gi][1]) || s[1]}</h2>
         <a class="btn" href="#/c/${c.id}">${catDone(c) ? T.doneToday : T.startNow}</a></section>
       ${prayerStrip()}
-      <input class="search" id="q" type="search" placeholder="${T.searchAll}">
+      <input class="search" id="q" type="search" aria-label="${T.searchAll}" placeholder="${T.searchAll}">
       <div id="results"></div>
       <div id="homeBody">
         <div class="quick">
@@ -488,7 +488,7 @@
         ${[["surah", T.bySurah], ["juz", T.byJuz], ["hizb", T.byHizb], ["marks", T.bookmarks]].map(([k, t]) =>
           `<a class="chip ${k === mode ? "on" : ""}" href="#/q${k === "surah" ? "" : "/m/" + k}">${t}</a>`).join("")}
       </div>
-      ${mode === "surah" ? `<input class="search" id="qs" type="search" placeholder="${T.searchSurah}">` : ""}
+      ${mode === "surah" ? `<input class="search" id="qs" type="search" aria-label="${T.searchSurah}" placeholder="${T.searchSurah}">` : ""}
       <div class="list" id="qlist">${indexRows(mode)}</div>`;
     const box = $("#qs");
     if (box) box.oninput = () => {
