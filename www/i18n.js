@@ -2,7 +2,7 @@
 window.I18N = {
   ar: {
     dir: "rtl", locale: "ar-EG", name: "العربية", digits: "arabic",
-    appName: "أذكار المسلم", back: "رجوع", theme: "تبديل المظهر",
+    appName: "رفيق المسلم", back: "رجوع", theme: "تبديل المظهر",
     tabHome: "الرئيسية", tabQuran: "المصحف", tabAzkar: "الأذكار", tabHadith: "الأحاديث", tabSettings: "الإعدادات",
     searchAll: "ابحث في الأذكار والقرآن والأحاديث…",
     startNow: "ابدأ الآن ←", doneToday: "✔ أتممتها اليوم — اقرأ مجددًا",
@@ -74,7 +74,7 @@ window.I18N = {
     cityAndMethod: "المدينة وطريقة حساب المواقيت",
     aboutApp: "عن التطبيق", aboutDev: "عن المطور", devName: "محمود هواري",
     aboutText: "يشمل التطبيق: <b>المصحف الشريف</b> كاملًا بتفسيرين، و<b>حصن المسلم</b> كاملًا، و<b>أحاديث صحيحة</b> بشرحها، ومواقيت الصلاة، والتنبيهات، والسبحة.<br>كل شيء يعمل بدون إنترنت.",
-    version: (v) => `أذكار المسلم — الإصدار ${v}`,
+    version: (v) => `رفيق المسلم — الإصدار ${v}`,
     // about
     devRole: "خبير تسويق إلكتروني ومتخصص ميديا باينج",
     nonProfitTitle: "🤍 تطبيق غير ربحي",
@@ -91,7 +91,7 @@ window.I18N = {
 
   en: {
     dir: "ltr", locale: "en-GB", name: "English", digits: "latin",
-    appName: "Muslim Azkar", back: "Back", theme: "Toggle theme",
+    appName: "Rafiq al-Muslim", back: "Back", theme: "Toggle theme",
     tabHome: "Home", tabQuran: "Quran", tabAzkar: "Azkar", tabHadith: "Hadiths", tabSettings: "Settings",
     searchAll: "Search azkar, Quran and hadiths…",
     startNow: "Start now →", doneToday: "✔ Completed today — read again",
@@ -156,7 +156,7 @@ window.I18N = {
     cityAndMethod: "City and calculation method",
     aboutApp: "About", aboutDev: "About the developer", devName: "Mahmoud Hawary",
     aboutText: "The app includes the full <b>Quran</b> with two tafsirs, the full <b>Hisn al-Muslim</b>, <b>authentic hadiths</b> with their explanation, prayer times, reminders and a tasbih counter.<br>Everything works offline.",
-    version: (v) => `Muslim Azkar — version ${v}`,
+    version: (v) => `Rafiq al-Muslim — version ${v}`,
     devRole: "Digital marketing expert and media buyer",
     nonProfitTitle: "🤍 A non-profit app",
     nonProfitText: "This app is completely free and non-profit: no ads, no subscriptions, and no data collection. It is an ongoing charity — please keep us and our parents in your prayers.",
@@ -173,7 +173,7 @@ window.I18N = {
 
   fr: {
     dir: "ltr", locale: "fr-FR", name: "Français", digits: "latin",
-    appName: "Azkar du Musulman", back: "Retour", theme: "Changer le thème",
+    appName: "Rafiq al-Muslim", back: "Retour", theme: "Changer le thème",
     tabHome: "Accueil", tabQuran: "Coran", tabAzkar: "Azkar", tabHadith: "Hadiths", tabSettings: "Réglages",
     searchAll: "Rechercher dans les azkar, le Coran et les hadiths…",
     startNow: "Commencer →", doneToday: "✔ Terminé aujourd'hui — relire",
@@ -238,7 +238,7 @@ window.I18N = {
     cityAndMethod: "Ville et méthode de calcul",
     aboutApp: "À propos", aboutDev: "À propos du développeur", devName: "Mahmoud Hawary",
     aboutText: "L'application contient le <b>Coran</b> complet avec deux tafsirs, <b>Hisn al-Muslim</b> en entier, des <b>hadiths authentiques</b> expliqués, les horaires de prière, les rappels et un compteur de tasbih.<br>Tout fonctionne hors ligne.",
-    version: (v) => `Azkar du Musulman — version ${v}`,
+    version: (v) => `Rafiq al-Muslim — version ${v}`,
     devRole: "Expert en marketing digital et media buyer",
     nonProfitTitle: "🤍 Application à but non lucratif",
     nonProfitText: "Cette application est entièrement gratuite et sans but lucratif : aucune publicité, aucun abonnement, aucune collecte de données. C'est une aumône continue — pensez à nous et à nos parents dans vos invocations.",
